@@ -7,7 +7,6 @@
   2. ProxyHeadersMiddleware — доверяем X-Forwarded-Proto от Nginx,
      чтобы request.url.scheme возвращал "https", а не "http"
   3. При старте автоматически регистрируем Telegram webhook
-     на https://myvpn-api.duckdns.org/...
   4. Swagger UI корректно генерирует HTTPS ссылки
 
   Запуск на сервере:
@@ -74,7 +73,7 @@ async def register_telegram_webhook() -> bool:
     Вызывается автоматически при старте приложения.
 
     Telegram будет слать POST запросы на:
-    https://myvpn-api.duckdns.org/api/v1/auth/telegram/webhook
+    
 
     Требования Telegram к webhook URL:
     ✓ Обязательно HTTPS (не HTTP)

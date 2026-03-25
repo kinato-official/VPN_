@@ -1,10 +1,3 @@
-"""
-==============================================================
-  services/config_generator.py — Генератор sing-box JSON конфига
-  Реальные данные: 72.56.24.230, Reality ключи.
-==============================================================
-"""
-
 import logging
 from typing import Any
 
@@ -121,8 +114,8 @@ class SingBoxConfigGenerator:
             {
                 "type":        "vless",
                 "tag":         "proxy",
-                "server":      node["host"],        # 72.56.24.230
-                "server_port": node["port"],         # 443
+                "server":      node["host"],        
+                "server_port": node["port"],        
                 "uuid":        node["uuid"],
                 "flow":        "xtls-rprx-vision",
                 "tls": {
@@ -134,8 +127,8 @@ class SingBoxConfigGenerator:
                     },
                     "reality": {
                         "enabled":    True,
-                        "public_key": node["public_key"],   # azk0yUJJ...
-                        "short_id":   node["short_id"],     # 34bcf6b5bfea
+                        "public_key": node["public_key"],   
+                        "short_id":   node["short_id"],     
                     },
                 },
                 "multiplex": {
