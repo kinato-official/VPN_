@@ -1,0 +1,29 @@
+<!--
+  res/xml/network_security_config.xml
+  Альтернатива usesCleartextTraffic="true":
+  Разрешаем HTTP только для конкретного IP бэкенда (72.56.24.230).
+  Всё остальное (Google, Apple, etc.) требует HTTPS.
+
+  Как использовать:
+  1. В AndroidManifest.xml замените:
+       android:usesCleartextTraffic="true"
+     на:
+       android:networkSecurityConfig="@xml/network_security_config"
+
+  2. Когда появится SSL — удалите блок <domain-config>
+-->
+<network-security-config>
+
+    <!-- Разрешаем HTTP к нашему MVP бэкенду -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">72.56.24.230</domain>
+    </domain-config>
+
+    <!-- Для всего остального — только HTTPS -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+
+</network-security-config>
